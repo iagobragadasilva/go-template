@@ -1,0 +1,17 @@
+# Build output
+/dist/
+/internal/web/dist/*
+!/internal/web/dist/.gitkeep
+
+# Local runtime: the database and your own settings
+/data/
+/config.yaml
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Secrets never belong in the repository
+.env
+.env.*
+!.env.example

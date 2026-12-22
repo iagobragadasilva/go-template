@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/* The page states its own colours instead of leaning on the browser's. */
+html {
+	background: var(--color-white);
+	color: var(--color-neutral-900);
+}
+@media (prefers-color-scheme: dark) {
+	html {
+		background: var(--color-neutral-950);
+		color: var(--color-neutral-100);
+	}
+}
