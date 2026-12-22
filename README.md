@@ -163,3 +163,7 @@ driver e o dialeto.
   use `0.0.0.0` e coloque autenticação: o modelo não traz nenhuma.
 - `config.yaml`, a pasta `data/` e arquivos `.env` estão no `.gitignore`.
   Senhas e chaves nunca entram no repositório.
+
+## Licença
+
+[MIT](LICENSE). Use, copie e modifique à vontade.
