@@ -18,7 +18,7 @@ O resultado do build é um arquivo só (`dist/go-template`), sem dependências.
 ## Requisitos
 
 - Go 1.27 ou mais novo
-- [Bun](https://bun.sh) (o de JavaScript), para o front
+- [Bun](https://bun.sh) (o de JavaScript), para o front. Não precisa de Node: `web/bunfig.toml` faz tudo rodar no Bun
 - make
 
 ## Começar um projeto a partir daqui

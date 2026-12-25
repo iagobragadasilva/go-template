@@ -1,0 +1,4 @@
+# Tools such as Vite ask for Node in their first line; this makes every
+# `bun run` answer with Bun instead, so the project never needs Node.
+[run]
+bun = true
