@@ -6,7 +6,6 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/uptrace/bun"
 
-	"github.com/capikit/app-template/internal/config"
 	"github.com/capikit/app-template/internal/database"
 )
 
@@ -61,7 +60,7 @@ func init() {
 }
 
 func openDatabase(cmd *cobra.Command) (*bun.DB, error) {
-	cfg, err := config.Load(cmd.Flags())
+	cfg, err := loadConfig(cmd)
 	if err != nil {
 		return nil, err
 	}

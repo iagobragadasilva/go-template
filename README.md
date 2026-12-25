@@ -60,12 +60,20 @@ Cada ajuste é procurado nesta ordem, e o primeiro encontrado vale:
 | arquivo              | `port: 9000` em `config.yaml` |
 | padrão               | `8080`                       |
 
-O arquivo é `./config.yaml`, ou o indicado por `--config`. Veja
-[config.example.yaml](config.example.yaml) para todos os ajustes.
+O arquivo é `~/.config/app-template/config.yaml`. O próprio programa o cria na
+primeira vez que roda, com todos os ajustes e os valores padrão: edite e inicie
+de novo. Ele nunca muda um arquivo que já existe; se você apagar o seu, o
+próximo início cria outro.
+
+Para usar outro arquivo, indique com `--config` ou deixe um `config.yaml` na
+pasta de onde o programa é iniciado. Qualquer um dos dois vale no lugar do
+arquivo de `~/.config`.
 
 Para criar um ajuste novo: um campo em `Config`, um padrão em `Load`
-([internal/config/config.go](internal/config/config.go)) e, se ele tiver opção
-de linha de comando, a declaração em `cmd/` e uma linha na tabela `flags`.
+([internal/config/config.go](internal/config/config.go)), o mesmo valor em
+[default.yaml](internal/config/default.yaml) (o arquivo que o programa cria) e,
+se ele tiver opção de linha de comando, a declaração em `cmd/` e uma linha na
+tabela `flags`.
 
 ## Como o código está dividido
 
@@ -143,10 +151,13 @@ de notas de `web/src/lib/api.ts` e a página de exemplo.
 
 ## Banco de dados
 
-SQLite num arquivo dentro de `data_dir`, aberto com três ajustes: modo WAL
-(quem lê não trava quem escreve), espera de até 10 segundos quando o banco está
-ocupado, e chaves estrangeiras ligadas. O driver é em Go puro, então o
-executável continua sendo um arquivo só.
+SQLite num arquivo dentro de `data_dir`, que por padrão é
+`~/.local/share/app-template`. Assim o banco é sempre o mesmo, não importa de qual
+pasta você inicia o programa.
+
+Ele é aberto com três ajustes: modo WAL (quem lê não trava quem escreve), espera
+de até 10 segundos quando o banco está ocupado, e chaves estrangeiras ligadas. O
+driver é em Go puro, então o executável continua sendo um arquivo só.
 
 ```bash
 ./dist/app-template migrate          # aplica o que falta (o serve já faz isso)

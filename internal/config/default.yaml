@@ -1,0 +1,22 @@
+# The settings of app-template. The program wrote this file, with its defaults, the
+# first time it ran. Change what you need and start it again. To go back to the
+# defaults, delete the file: the next start writes a new one.
+#
+# Every setting can also come from a flag (--port) or the environment
+# (APP_TEMPLATE_PORT); those win over this file.
+#
+# A setting that starts with # is off. To use it, take the # out.
+
+address: 127.0.0.1   # 0.0.0.0 to accept connections from other machines
+port: 8080
+
+# Where the database is kept. This is the default:
+#data_dir: ~/.local/share/app-template
+
+log:
+  level: info        # debug, info, warn, error
+  format: text       # text or json
+
+# Another database file, with its own options, in place of the one in data_dir:
+#database:
+#  dsn: "file:/var/lib/app-template/app.db?_pragma=journal_mode(WAL)&_pragma=busy_timeout(10000)&_pragma=foreign_keys(1)"

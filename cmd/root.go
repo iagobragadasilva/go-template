@@ -32,8 +32,28 @@ func init() {
 	// Flags every command accepts. Their values reach the code through
 	// config.Load, never by reading the flag directly.
 	f := root.PersistentFlags()
-	f.String("config", "", "config file (default: ./config.yaml, then the user config dir)")
-	f.String("data-dir", "", "directory for the database and other files (default: ./data)")
+	f.String("config", "", "config file (default: ./config.yaml, then ~/.config/"+config.AppName+"/config.yaml, created on the first run)")
+	f.String("data-dir", "", "directory for the database and other files (default: ~/.local/share/"+config.AppName+")")
 	f.String("log-level", "", "debug, info, warn or error (default: info)")
 	f.String("log-format", "", "text or json (default: text)")
+}
+
+// loadConfig reads the configuration for a command. On the first run there is
+// no config file anywhere, so it leaves one with the defaults in the user's
+// config dir, ready to be edited.
+func loadConfig(cmd *cobra.Command) (*config.Config, error) {
+	cfg, err := config.Load(cmd.Flags())
+	if err != nil || cfg.File != "" {
+		return cfg, err
+	}
+	log := cfg.Logger(cmd.ErrOrStderr())
+	path, err := config.CreateUserFile()
+	if err != nil {
+		// The defaults work without a file, so this is no reason to stop.
+		log.Warn("could not create the config file, using the defaults", "error", err)
+		return cfg, nil
+	}
+	cfg.File = path
+	log.Info("config file created", "path", path)
+	return cfg, nil
 }

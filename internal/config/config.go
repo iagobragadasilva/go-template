@@ -9,8 +9,12 @@
 //  3. the config file                port: 9000
 //  4. the default below
 //
-// To add a setting: a field in Config, a default in Load and, if it should be
-// a flag, one line in cmd plus one in the flags table.
+// The config file is ./config.yaml or, when there is none, the one in the
+// user's config dir (see UserFile), which the program creates on its first run.
+//
+// To add a setting: a field in Config, a default in Load, the same value in
+// default.yaml and, if it should be a flag, one line in cmd plus one in the
+// flags table.
 package config
 
 import (
@@ -35,8 +39,12 @@ const (
 
 // Config is every setting of the program.
 type Config struct {
-	Address  string   `mapstructure:"address"`
-	Port     int      `mapstructure:"port"`
+	// File is the config file the settings came from, or "" when there is none.
+	File string `mapstructure:"-"`
+
+	Address string `mapstructure:"address"`
+	Port    int    `mapstructure:"port"`
+	// DataDir is where the program keeps its files, the database among them.
 	DataDir  string   `mapstructure:"data_dir"`
 	Log      Log      `mapstructure:"log"`
 	Database Database `mapstructure:"database"`
@@ -69,7 +77,7 @@ func Load(fs *pflag.FlagSet) (*Config, error) {
 	v := viper.New()
 	v.SetDefault("address", "127.0.0.1")
 	v.SetDefault("port", 8080)
-	v.SetDefault("data_dir", "data")
+	v.SetDefault("data_dir", defaultDataDir())
 	v.SetDefault("log.level", "info")
 	v.SetDefault("log.format", "text")
 	v.SetDefault("database.dsn", "")
@@ -118,6 +126,12 @@ func Load(fs *pflag.FlagSet) (*Config, error) {
 	if err := v.Unmarshal(&cfg); err != nil {
 		return nil, fmt.Errorf("parse config: %w", err)
 	}
+	cfg.File = v.ConfigFileUsed()
+	dir, err := expandHome(cfg.DataDir)
+	if err != nil {
+		return nil, fmt.Errorf("data_dir: %w", err)
+	}
+	cfg.DataDir = dir
 	return &cfg, cfg.validate()
 }
 

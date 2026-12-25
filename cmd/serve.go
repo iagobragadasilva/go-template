@@ -10,7 +10,6 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/capikit/app-template/internal/api"
-	"github.com/capikit/app-template/internal/config"
 	"github.com/capikit/app-template/internal/database"
 	"github.com/capikit/app-template/internal/notes"
 	"github.com/capikit/app-template/internal/server"
@@ -32,7 +31,7 @@ func init() {
 // serve is the composition root: the one place where the parts are built and
 // handed to each other. Nothing below it creates its own dependencies.
 func serve(cmd *cobra.Command, _ []string) error {
-	cfg, err := config.Load(cmd.Flags())
+	cfg, err := loadConfig(cmd)
 	if err != nil {
 		return err
 	}

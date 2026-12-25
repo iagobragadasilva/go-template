@@ -24,9 +24,21 @@ func flagSet(t *testing.T, args ...string) *pflag.FlagSet {
 	return fs
 }
 
+// isolate gives a test an empty working folder and an empty home, so that it
+// neither reads nor writes the config file of whoever runs it.
+func isolate(t *testing.T) (home string) {
+	t.Helper()
+	t.Chdir(t.TempDir())
+	home = t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("XDG_CONFIG_HOME", "")
+	t.Setenv("XDG_DATA_HOME", "")
+	return home
+}
+
 // The order that matters: flag, then environment, then file, then default.
 func TestLoadPrecedence(t *testing.T) {
-	t.Chdir(t.TempDir()) // no stray ./config.yaml
+	isolate(t)
 	file := filepath.Join(t.TempDir(), "c.yaml")
 	if err := os.WriteFile(file, []byte("port: 7001\naddress: 0.0.0.0\nlog:\n  level: warn\n"), 0o600); err != nil {
 		t.Fatal(err)
@@ -56,7 +68,7 @@ func TestLoadPrecedence(t *testing.T) {
 }
 
 func TestLoadRejectsBadValues(t *testing.T) {
-	t.Chdir(t.TempDir())
+	isolate(t)
 	for name, args := range map[string][]string{
 		"port":         {"--port", "70000"},
 		"log level":    {"--log-level", "loud"},
