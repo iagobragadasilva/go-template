@@ -5,7 +5,7 @@
 // A setting is looked up in this order, the first one found wins:
 //
 //  1. a command line flag            --port 9000
-//  2. an environment variable        GOTEMPLATE_PORT=9000
+//  2. an environment variable        APP_TEMPLATE_PORT=9000
 //  3. the config file                port: 9000
 //  4. the default below
 //
@@ -28,9 +28,9 @@ import (
 
 const (
 	// AppName names the binary, the config dir and the database file.
-	AppName = "go-template"
-	// EnvPrefix starts every environment variable: GOTEMPLATE_PORT.
-	EnvPrefix = "GOTEMPLATE"
+	AppName = "app-template"
+	// EnvPrefix starts every environment variable: APP_TEMPLATE_PORT.
+	EnvPrefix = "APP_TEMPLATE"
 )
 
 // Config is every setting of the program.
@@ -74,7 +74,7 @@ func Load(fs *pflag.FlagSet) (*Config, error) {
 	v.SetDefault("log.format", "text")
 	v.SetDefault("database.dsn", "")
 
-	// log.level is read from GOTEMPLATE_LOG_LEVEL.
+	// log.level is read from APP_TEMPLATE_LOG_LEVEL.
 	v.SetEnvPrefix(EnvPrefix)
 	v.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
 	v.AutomaticEnv()

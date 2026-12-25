@@ -6,7 +6,7 @@ MAKEFLAGS  += --no-print-directory
 SHELL      := /bin/bash
 .DEFAULT_GOAL := help
 
-APP_NAME   := go-template
+APP_NAME   := app-template
 APP_ARGS   ?= serve
 VERSION    ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 # CGO off: the binary is one static file that runs on any Linux.

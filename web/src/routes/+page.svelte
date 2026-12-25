@@ -60,11 +60,11 @@
 	});
 </script>
 
-<svelte:head><title>go-template</title></svelte:head>
+<svelte:head><title>app-template</title></svelte:head>
 
 <main class="mx-auto flex min-h-dvh max-w-xl flex-col gap-8 px-5 py-16">
 	<header class="flex items-baseline justify-between gap-4">
-		<h1 class="text-2xl font-semibold tracking-tight">go-template</h1>
+		<h1 class="text-2xl font-semibold tracking-tight">app-template</h1>
 		<p class="text-sm text-neutral-600 dark:text-neutral-400" aria-live="polite">
 			{#if health}
 				API {health.status}, {health.version}

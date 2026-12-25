@@ -12,8 +12,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/iagobragadasilva/go-template/internal/httpjson"
-	"github.com/iagobragadasilva/go-template/internal/notes"
+	"github.com/capikit/app-template/internal/httpjson"
+	"github.com/capikit/app-template/internal/notes"
 )
 
 // Deps is everything the API is given. Nothing is created in this package.

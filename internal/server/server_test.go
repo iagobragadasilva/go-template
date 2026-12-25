@@ -12,11 +12,11 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/iagobragadasilva/go-template/internal/api"
-	"github.com/iagobragadasilva/go-template/internal/config"
-	"github.com/iagobragadasilva/go-template/internal/database"
-	"github.com/iagobragadasilva/go-template/internal/notes"
-	"github.com/iagobragadasilva/go-template/internal/web"
+	"github.com/capikit/app-template/internal/api"
+	"github.com/capikit/app-template/internal/config"
+	"github.com/capikit/app-template/internal/database"
+	"github.com/capikit/app-template/internal/notes"
+	"github.com/capikit/app-template/internal/web"
 )
 
 // site starts the whole thing (real database, real routes, a fake front end)

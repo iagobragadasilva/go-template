@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/iagobragadasilva/go-template/internal/database"
+	"github.com/capikit/app-template/internal/database"
 )
 
 // The real thing: a SQLite file in a temporary folder, with the migrations.

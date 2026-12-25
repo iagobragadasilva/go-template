@@ -6,8 +6,8 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/uptrace/bun"
 
-	"github.com/iagobragadasilva/go-template/internal/config"
-	"github.com/iagobragadasilva/go-template/internal/database"
+	"github.com/capikit/app-template/internal/config"
+	"github.com/capikit/app-template/internal/database"
 )
 
 func init() {

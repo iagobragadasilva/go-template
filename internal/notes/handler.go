@@ -8,7 +8,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/iagobragadasilva/go-template/internal/httpjson"
+	"github.com/capikit/app-template/internal/httpjson"
 )
 
 // Handler is the HTTP side of notes. It only translates: request in, call

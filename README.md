@@ -1,4 +1,4 @@
-# go-template
+# app-template
 
 Ponto de partida para um serviço em Go: o básico já montado e funcionando,
 para começar um projeto novo escrevendo a lógica dele, não a estrutura.
@@ -13,7 +13,7 @@ O que já vem pronto:
 - **Um exemplo completo** (notas) que atravessa tudo: página, API, banco e testes.
 - **Makefile** como interface única, usada por você e pelo CI.
 
-O resultado do build é um arquivo só (`dist/go-template`), sem dependências.
+O resultado do build é um arquivo só (`dist/app-template`), sem dependências.
 
 ## Requisitos
 
@@ -31,7 +31,7 @@ make rename MODULE=github.com/voce/meu-app
 ```
 
 Isso troca o caminho do módulo Go, o nome do programa e o prefixo das variáveis
-de ambiente (`GOTEMPLATE_` vira `MEU_APP_`). Confira com `git diff`.
+de ambiente (`APP_TEMPLATE_` vira `MEU_APP_`). Confira com `git diff`.
 
 ## Uso do dia a dia
 
@@ -56,7 +56,7 @@ Cada ajuste é procurado nesta ordem, e o primeiro encontrado vale:
 | Onde                 | Exemplo                      |
 | -------------------- | ---------------------------- |
 | opção                | `--port 9000`                |
-| variável de ambiente | `GOTEMPLATE_PORT=9000`       |
+| variável de ambiente | `APP_TEMPLATE_PORT=9000`     |
 | arquivo              | `port: 9000` em `config.yaml` |
 | padrão               | `8080`                       |
 
@@ -149,8 +149,8 @@ ocupado, e chaves estrangeiras ligadas. O driver é em Go puro, então o
 executável continua sendo um arquivo só.
 
 ```bash
-./dist/go-template migrate          # aplica o que falta (o serve já faz isso)
-./dist/go-template migrate status   # o que foi aplicado e o que está pendente
+./dist/app-template migrate          # aplica o que falta (o serve já faz isso)
+./dist/app-template migrate status   # o que foi aplicado e o que está pendente
 ```
 
 Para outro banco (Postgres, MySQL), a troca fica em um lugar só: a função

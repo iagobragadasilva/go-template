@@ -1,5 +1,5 @@
 # Copy to config.yaml (ignored by git) and change what you need. Every setting
-# can also come from a flag (--port) or the environment (GOTEMPLATE_PORT);
+# can also come from a flag (--port) or the environment (APP_TEMPLATE_PORT);
 # those win over this file.
 
 address: 127.0.0.1   # 0.0.0.0 to accept connections from other machines
@@ -11,4 +11,4 @@ log:
   format: text        # text or json
 
 # database:
-#   dsn: "file:/var/lib/go-template/app.db?_pragma=journal_mode(WAL)&_pragma=busy_timeout(10000)&_pragma=foreign_keys(1)"
+#   dsn: "file:/var/lib/app-template/app.db?_pragma=journal_mode(WAL)&_pragma=busy_timeout(10000)&_pragma=foreign_keys(1)"

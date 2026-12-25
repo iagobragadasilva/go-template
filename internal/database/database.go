@@ -16,7 +16,7 @@ import (
 	"github.com/uptrace/bun/driver/sqliteshim"
 	"github.com/uptrace/bun/migrate"
 
-	"github.com/iagobragadasilva/go-template/internal/database/migrations"
+	"github.com/capikit/app-template/internal/database/migrations"
 )
 
 // Open connects to the SQLite database at dsn, creating its folder if needed.

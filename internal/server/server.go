@@ -14,8 +14,8 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 
-	"github.com/iagobragadasilva/go-template/internal/api"
-	"github.com/iagobragadasilva/go-template/internal/config"
+	"github.com/capikit/app-template/internal/api"
+	"github.com/capikit/app-template/internal/config"
 )
 
 // Server is the HTTP server.

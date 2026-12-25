@@ -1,4 +1,4 @@
-module github.com/iagobragadasilva/go-template
+module github.com/capikit/app-template
 
 go 1.27.5
 
